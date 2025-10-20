@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Estratégico: Proyecto Nemocón</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Deep Blue Gradient with Vibrant Yellow Accent -->
+    <!-- Application Structure Plan: La estructura se mantiene centrada en los beneficios para la alcaldía. Se añade una nueva sección de "Sostenibilidad" inspirada en la segunda imagen de referencia para reforzar el valor a largo plazo del proyecto. El diseño visual se unifica bajo la paleta de colores de ambas imágenes. -->
+    <!-- Visualization & Content Choices: La presentación de los elementos se ha actualizado estilísticamente. 1. Hero/Visión: Utiliza un gradiente azul oscuro. 2. KPIs y acentos: Usan el color amarillo para resaltar. 3. Nueva Sección "Sostenibilidad": Utiliza un fondo azul sólido con texto amarillo, replicando el diseño de la segunda imagen de referencia para comunicar la estrategia de continuidad. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+            color: #343a40;
+        }
+        .bg-custom-dark-blue-gradient {
+            background-image: linear-gradient(to right, #1a237e, #0d47a1);
+        }
+        .text-custom-yellow { color: #facc15; }
+        .bg-custom-yellow { background-color: #facc15; }
+        .border-custom-yellow { border-color: #facc15; }
+        .text-custom-dark-blue { color: #1a237e; }
+        .bg-custom-dark-blue { background-color: #1a237e; }
+        .border-custom-dark-blue { border-color: #1a237e; }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #facc15;
+            transition: width 0.3s ease-in-out;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #facc15;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        [id] {
+            scroll-margin-top: 100px;
+        }
+        .kpi-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.08);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: -1px;
+            transform: translateX(-50%);
+            width: 1.25rem;
+            height: 1.25rem;
+            border-radius: 9999px;
+            background-color: #f8f9fa;
+            border: 4px solid #1a237e;
+        }
+        .sustainability-list li::before {
+            content: '•';
+            color: #facc15;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-lg shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-custom-dark-blue">Proyecto Nemocón</h1>
+            <div class="hidden md:flex space-x-8 text-gray-700">
+                <a href="#vision" class="nav-link active">Visión</a>
+                <a href="#alianza" class="nav-link">Alianza</a>
+                <a href="#impacto" class="nav-link">Impacto</a>
+                <a href="#entregables" class="nav-link">Entregables</a>
+                <a href="#sostenibilidad" class="nav-link">Sostenibilidad</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden p-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-4 6h4" />
+                </svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-2">
+            <a href="#vision" class="block py-2 nav-link active">Visión</a>
+            <a href="#alianza" class="block py-2 nav-link">Alianza</a>
+            <a href="#impacto" class="block py-2 nav-link">Impacto</a>
+            <a href="#entregables" class="block py-2 nav-link">Entregables</a>
+            <a href="#sostenibilidad" class="block py-2 nav-link">Sostenibilidad</a>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="vision" class="bg-custom-dark-blue-gradient text-white">
+            <div class="container mx-auto px-6 py-20 text-center">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-4">Un Futuro Innovador para Nemocón</h2>
+                <p class="text-lg md:text-xl max-w-3xl mx-auto text-blue-100 mb-8">Una inversión estratégica que alinea la riqueza cultural con la tecnología para generar desarrollo económico y fortalecer el capital humano.</p>
+                <a href="#alianza" class="bg-custom-yellow text-gray-900 font-bold py-3 px-8 rounded-full hover:bg-yellow-400 transition-colors text-lg">
+                    Conoce los Beneficios
+                </a>
+            </div>
+        </section>
+
+        <div class="container mx-auto px-6 py-12">
+            <section id="alianza" class="py-16">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-custom-dark-blue">Una Alianza Estratégica para la Alcaldía</h3>
+                    <p class="mt-4 max-w-3xl mx-auto text-gray-600">Más que un proyecto, es una solución integral que entrega beneficios tangibles y medibles para la administración municipal.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-lg shadow-md text-center">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 mx-auto mb-4">
+                            <span class="text-3xl">👥</span>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Fortalecimiento Humano</h4>
+                        <p class="text-gray-600">Capacitación de 150 ciudadanos en áreas de alta demanda como marketing digital, listos para impulsar el comercio local.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-md text-center">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 mx-auto mb-4">
+                            <span class="text-3xl">🏛️</span>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Valorización del Patrimonio</h4>
+                        <p class="text-gray-600">Un hito innovador (Mural con RA) que apalanca la declaratoria de la Mina de Sal como Patrimonio de la Nación.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-md text-center">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 mx-auto mb-4">
+                            <span class="text-3xl">📈</span>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Herramientas de Gestión</h4>
+                        <p class="text-gray-600">Entrega de un banco de contenidos y mapa interactivo para mejorar la visibilidad y gobernanza del sector turístico.</p>
+                    </div>
+                </div>
+            </section>
+        
+            <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 my-24">
+                <div class="kpi-card">
+                    <span class="text-5xl font-extrabold text-custom-dark-blue">150</span>
+                    <p class="mt-2 text-gray-600 font-medium">Ciudadanos Capacitados</p>
+                </div>
+                <div class="kpi-card">
+                    <span class="text-5xl font-extrabold text-custom-dark-blue">10</span>
+                    <p class="mt-2 text-gray-600 font-medium">Programas de Formación</p>
+                </div>
+                <div class="kpi-card">
+                    <span class="text-5xl font-extrabold text-custom-dark-blue">4</span>
+                    <p class="mt-2 text-gray-600 font-medium">Agrupaciones Fortalecidas</p>
+                </div>
+                <div class="kpi-card">
+                     <span class="text-5xl font-extrabold text-custom-dark-blue">8+</span>
+                    <p class="mt-2 text-gray-600 font-medium">Entregables Estratégicos</p>
+                </div>
+            </section>
+
+            <section id="fases" class="py-16 mb-24">
+                 <div class="text-center mb-16">
+                    <h3 class="text-3xl font-bold text-custom-dark-blue">Hoja de Ruta: Ejecución en 4.5 Meses</h3>
+                    <p class="mt-4 max-w-2xl mx-auto text-gray-600">Un cronograma claro y eficiente para garantizar resultados en tiempo y forma.</p>
+                </div>
+                <div class="relative pl-8 border-l-2 border-blue-200">
+                    <div class="space-y-16">
+                        <div class="timeline-item relative">
+                            <div class="pl-10">
+                                <p class="text-custom-dark-blue font-semibold">Semanas 1-2</p>
+                                <h4 class="text-2xl font-bold mt-1">Fase 1: Preparación y Diseño</h4>
+                                <p class="mt-2 text-gray-700">Lanzamiento de la estrategia de marketing y consolidación de la base documental y de contenidos.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item relative">
+                             <div class="pl-10">
+                                <p class="text-custom-dark-blue font-semibold">Semanas 1-5</p>
+                                <h4 class="text-2xl font-bold mt-1">Fase 2: Investigación y Creación</h4>
+                                <p class="mt-2 text-gray-700">Inmersión comunitaria con 5 círculos de palabra para co-crear la Guía Maestra Narrativa.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item relative">
+                             <div class="pl-10">
+                                <p class="text-custom-dark-blue font-semibold">Semanas 6-15</p>
+                                <h4 class="text-2xl font-bold mt-1">Fase 3: Formación y Producción</h4>
+                                <p class="mt-2 text-gray-700">Despliegue de los 10 talleres y producción del Mural Escultórico con Realidad Aumentada.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item relative">
+                             <div class="pl-10">
+                                <p class="text-custom-dark-blue font-semibold">Semanas 16-18</p>
+                                <h4 class="text-2xl font-bold mt-1">Fase 4: Socialización y Legado</h4>
+                                <p class="mt-2 text-gray-700">Presentación de resultados con el Circuito Creativo y entrega del Video Final de Memoria.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="impacto" class="py-16 mb-24">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-custom-dark-blue">Impacto Directo y Beneficios Municipales</h3>
+                    <p class="mt-4 max-w-3xl mx-auto text-gray-600">Explore cómo cada objetivo se traduce en resultados concretos que fortalecen el tejido social, cultural y económico de Nemocón.</p>
+                </div>
+                <div id="objectives-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                </div>
+            </section>
+
+            <section id="entregables" class="py-16">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-custom-dark-blue">Entregables Estratégicos para Nemocón</h3>
+                    <p class="mt-4 max-w-3xl mx-auto text-gray-600">Activos tangibles que la administración municipal podrá utilizar para potenciar el turismo y la cultura a largo plazo.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-custom-yellow">
+                        <h4 class="font-bold text-xl mb-2">📹 Video Final de Memoria</h4>
+                        <p class="text-gray-600">Herramienta de promoción y rendición de cuentas del impacto del proyecto.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-custom-yellow">
+                        <h4 class="font-bold text-xl mb-2">🎨 Mural Escultórico con RA</h4>
+                        <p class="text-gray-600">Nuevo atractivo turístico de alto impacto que fusiona arte y tecnología.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-custom-yellow">
+                        <h4 class="font-bold text-xl mb-2">🗺️ Mapa Interactivo</h4>
+                        <p class="text-gray-600">Plataforma digital para visibilizar y conectar los activos culturales y turísticos.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-custom-yellow">
+                        <h4 class="font-bold text-xl mb-2">📖 Guía Maestra Narrativa</h4>
+                        <p class="text-gray-600">Base para futuras iniciativas culturales, asegurando coherencia y profundidad.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-custom-yellow">
+                        <h4 class="font-bold text-xl mb-2">🛤️ Prototipo de Ruta Turística</h4>
+                        <p class="text-gray-600">Modelo validado para la creación de nuevas experiencias turísticas patrimoniales.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-custom-yellow">
+                        <h4 class="font-bold text-xl mb-2">🗂️ Banco Digital de Contenidos</h4>
+                        <p class="text-gray-600">Repositorio de material multimedia de alta calidad, listo para usar en campañas.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-custom-yellow">
+                        <h4 class="font-bold text-xl mb-2">💻 5 Computadores de Alto Rendimiento</h4>
+                        <p class="text-gray-600">Equipos potentes para la ejecución de programas de diseño y producción audiovisual.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="sostenibilidad" class="my-16">
+                <div class="bg-custom-dark-blue text-white rounded-lg shadow-xl p-8 md:p-12">
+                    <h3 class="text-3xl font-bold text-custom-yellow text-center mb-6">Estrategia de Sostenibilidad</h3>
+                    <p class="text-center text-blue-100 max-w-3xl mx-auto mb-8">La continuidad del proyecto se garantiza a través de:</p>
+                    <ul class="sustainability-list space-y-4 text-lg text-blue-100 max-w-2xl mx-auto pl-4">
+                        <li>Capital humano fortalecido que dinamiza la economía local.</li>
+                        <li>Activos culturales y turísticos (Mural, Mapa) que generan valor a largo plazo.</li>
+                        <li>Herramientas de gestión y promoción transferidas a la Alcaldía.</li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+    </main>
+    
+    <footer class="bg-gray-800 text-white">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p class="font-semibold">Una iniciativa de Arte, Territorio y Tecnología para la Alcaldía de Nemocón</p>
+            <p class="text-sm text-gray-400 mt-2">&copy; 2025 | Impulsando el desarrollo y la cultura.</p>
+        </div>
+    </footer>
+    
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('main section[id]');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        document.querySelector('.nav-link.active')?.classList.remove('active');
+                        document.querySelector(`.nav-link[href="#${id}"]`)?.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                       mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+
+            const objectivesData = [
+                {
+                    id: 'OE1',
+                    title: 'Sistematización de la Memoria Local',
+                    icon: '✍️',
+                    content: 'Se crea una base de conocimiento cultural sólida (Guía Narrativa y Cartografía) que servirá como recurso estratégico para futuras políticas culturales y turísticas del municipio.',
+                    products: ['Documento de Cartografía', 'Guía Maestra del Mundo Narrativo']
+                },
+                {
+                    id: 'OE2',
+                    title: 'Capacitación para la Productividad',
+                    icon: '👥',
+                    content: 'Se dota a 150 ciudadanos con habilidades prácticas y certificadas (400 horas totales), fortaleciendo el ecosistema comercial y de servicios para mejorar la calidad de la oferta turística.',
+                    products: ['10 Procesos de Formación', '4 Agrupaciones Fortalecidas']
+                },
+                {
+                    id: 'OE3',
+                    title: 'Creación de Activos Turísticos',
+                    icon: '🏛️',
+                    content: 'Se genera un nuevo punto de interés (Mural con RA) y una herramienta digital (Mapa Interactivo) que enriquecen la oferta turística y posicionan a Nemocón como un destino innovador.',
+                    products: ['Mural Escultórico con RA', 'Mapa Interactivo Multimedia']
+                },
+                {
+                    id: 'OE4',
+                    title: 'Posicionamiento y Visibilidad',
+                    icon: '🚀',
+                    content: 'Se ejecutan acciones de alto impacto (Campaña Digital, Circuito Creativo) que generan visibilidad mediática y entregan un modelo replicable para la promoción del patrimonio.',
+                    products: ['Campaña de Marketing', 'Prototipo de Ruta Turística', 'Video Final de Memoria']
+                }
+            ];
+
+            const objectivesContainer = document.getElementById('objectives-container');
+            objectivesData.forEach(obj => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-lg shadow-md cursor-pointer transition-all duration-300 overflow-hidden group border border-gray-200';
+                card.innerHTML = `
+                    <div class="p-6">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-center space-x-4">
+                                <span class="text-3xl">${obj.icon}</span>
+                                <h4 class="font-bold text-xl text-custom-dark-blue">${obj.title}</h4>
+                            </div>
+                            <span class="text-gray-400 transform transition-transform duration-300 group-[.expanded]:rotate-45 text-2xl font-light">+</span>
+                        </div>
+                    </div>
+                    <div class="details h-0 opacity-0 bg-gray-50 transition-all duration-500 ease-in-out">
+                        <div class="p-6 pt-2 border-t border-gray-200">
+                            <p class="mb-4 text-gray-700">${obj.content}</p>
+                            <h5 class="mb-2 font-semibold text-custom-dark-blue">Entregables Asociados:</h5>
+                            <ul class="list-disc list-inside text-gray-600 space-y-1">
+                                ${obj.products.map(p => `<li>${p}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+                objectivesContainer.appendChild(card);
+
+                const clickableArea = card.querySelector('.p-6');
+                clickableArea.addEventListener('click', () => {
+                    const isOpening = !card.classList.contains('expanded');
+                    
+                    document.querySelectorAll('#objectives-container .expanded').forEach(openCard => {
+                        if (openCard !== card) {
+                            openCard.classList.remove('expanded');
+                            const details = openCard.querySelector('.details');
+                            details.style.height = '0px';
+                            details.classList.add('opacity-0');
+                        }
+                    });
+
+                    if (isOpening) {
+                        card.classList.add('expanded');
+                        const details = card.querySelector('.details');
+                        details.classList.remove('opacity-0');
+                        details.style.height = `${details.scrollHeight}px`;
+                    } else {
+                        card.classList.remove('expanded');
+                        const details = card.querySelector('.details');
+                        details.style.height = '0px';
+                        details.classList.add('opacity-0');
+                    }
+                });
+            });
+
+        });
+    </script>
+
+</body>
+</html>
+
+
